@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JECSM - Escritório de Advocacia</title>
+    
+    <!-- Fontes Editoriais e Corporativas de Alto Padrão -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Variáveis de Design e Cores Dominantes */
+        :root {
+            --vermelho-logo: #d32f2f;
+            --vermelho-hover: #b71c1c;
+            --preto-premium: #1a1a1a;
+            --grafite-texto: #333333;
+            --cinza-fundo: #f8f9fa;
+            --branco: #ffffff;
+            --transicao: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--cinza-fundo);
+            color: var(--grafite-texto);
+            line-height: 1.7;
+        }
+
+        /* Topo Centralizado e Focado - Apenas JECSM */
+        header {
+            background-color: var(--vermelho-logo);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: center; /* Centraliza totalmente o JECSM */
+            align-items: center;
+        }
+
+        /* Recriação fiel da marca JECSM antiga, sem a palavra advogados */
+        .logo-jecsm {
+            color: var(--branco);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 30px;
+            letter-spacing: -1.5px;
+            font-style: italic;
+            text-transform: uppercase;
+        }
+
+        /* Hero / Seção de Entrada */
+        .hero-section {
+            background: linear-gradient(rgba(26, 26, 26, 0.85), rgba(26, 26, 26, 0.9)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1920') no-repeat center center/cover;
+            color: var(--branco);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-title-main {
+            font-size: 44px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--branco);
+            margin-bottom: 5px;
+        }
+
+        .hero-title-main span {
+            color: var(--vermelho-logo);
+        }
+
+        .hero-subtext {
+            font-size: 14px;
+            color: #ccc;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .hero-description {
+            font-size: 15px;
+            color: #e0e0e0;
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            font-weight: 300;
+        }
+
+        /* Painel Otimizado: Botões Empilhados Verticalmente e Compactos */
+        .fast-nav-container {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            padding: 25px;
+            max-width: 480px;
+            margin: 0 auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .fast-nav-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--vermelho-logo);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .fast-buttons-vertical {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-fast-access {
+            background-color: var(--vermelho-logo);
+            color: var(--branco);
+            border: 1px solid var(--vermelho-logo);
+            padding: 14px 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: var(--transicao);
+            width: 100%;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .btn-fast-access:hover {
+            background-color: var(--branco);
+            color: var(--preto-premium);
+            border-color: var(--branco);
+            transform: translateY(-2px);
+        }
+
+        /* Seção Sobre a Firma */
+        .about-section {
+            max-width: 1000px;
+            margin: -30px auto 60px auto;
+            background-color: var(--branco);
+            padding: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--vermelho-logo);
+            position: relative;
+            z-index: 10;
+        }
+
+        .about-paragraphs p {
+            margin-bottom: 20px;
+            font-size: 15px;
+            color: var(--grafite-texto);
+            text-align: justify;
+        }
+
+        /* Seção de Serviços e Listas Jurídicas */
+        .services-section {
+            max-width: 1200px;
+            margin: 0 auto 80px auto;
+            padding: 0 20px;
+        }
+
+        .services-main-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            color: var(--preto-premium);
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .services-intro-text {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px auto;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+        }
+
+        @media(max-width: 768px) {
+            .services-grid { grid-template-columns: 1fr; }
+        }
+
+        .service-card {
+            background-color: var(--branco);
+            border: 1px solid #eef2f5;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            transition: var(--transicao);
+        }
+
+        .service-card:hover {
+            border-color: var(--vermelho-logo);
+            box-shadow: 0 8px 25px rgba(211, 47, 47, 0.06);
+        }
+
+        .service-card h3 {
+            font-size: 18px;
+            color: var(--preto-premium);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #f5f5f5;
+            padding-bottom: 15px;
+        }
+
+        .service-card .subtitle {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .legal-list {
+            list-style: none;
+        }
+
+        .legal-list li {
+            font-size: 13px;
+            padding: 10px 0 10px 25px;
+            position: relative;
+            border-bottom: 1px solid #fafafa;
+            color: var(--grafite-texto);
+        }
+
+        .legal-list li::before {
+            content: "▪";
+            color: var(--vermelho-logo);
+            position: absolute;
+            left: 5px;
+            font-size: 16px;
+            top: 6px;
+        }
+
+        /* Seção de Fecho Preventivo */
+        .preventive-box {
+            background-color: var(--preto-premium);
+            color: var(--branco);
+            max-width: 1160px;
+            margin: 40px auto;
+            padding: 40px;
+            text-align: center;
+            border-left: 5px solid var(--vermelho-logo);
+        }
+
+        .preventive-box p {
+            font-size: 15px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* Rodapé de Contactos e Localização Oficial */
+        footer {
+            background-color: var(--preto-premium);
+            color: var(--branco);
+            padding: 60px 20px 30px 20px;
+            border-top: 5px solid var(--vermelho-logo);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            border-bottom: 1px solid #2d2d2d;
+            padding-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            color: var(--branco);
+            position: relative;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 2px;
+            background-color: var(--vermelho-logo);
+            margin-top: 8px;
+        }
+
+        .footer-col p {
+            font-size: 13px;
+            color: #bbb;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--vermelho-logo);
+            color: var(--branco);
+            text-decoration: none;
+            padding: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            transition: var(--transicao);
+        }
+
+        .footer-link-btn:hover {
+            background-color: var(--branco);
+            color: var(--preto-premium);
+        }
+
+        .copyright-bar {
+            max-width: 1200px;
+            margin: 30px auto 0 auto;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Topo Institucional Focado e Centralizado -->
+    <header>
+        <div class="header-container">
+            <div class="logo-jecsm">JECSM</div>
+        </div>
+    </header>
+
+    <!-- Hero / Boas-vindas com Navegação em Pilha Centralizada -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <h1 class="hero-title-main">JECSM <span>ADVOGADOS</span></h1>
+            <div class="hero-subtext">& Associados, Lda</div>
+            <p class="hero-description">Uma respeitável Sociedade Comercial por Quotas Limitada, oficialmente registrada na Conservatória de Entidades Legais, comprometida em fornecer uma ampla gama de serviços jurídicos de alta qualidade.</p>
+            
+            <!-- Menu Vertical Focado -->
+            <div class="fast-nav-container">
+                <p class="fast-nav-title">Menu de Consulta Rápida</p>
+                <div class="fast-buttons-vertical">
+                    <button class="btn-fast-access" onclick="scrollToSection('info-consultoria')">Informação & Consultoria</button>
+                    <button class="btn-fast-access" onclick="scrollToSection('procuracao-relatorios')">Procuração & Relatórios</button>
+                    <button class="btn-fast-access" onclick="scrollToSection('constituicao-sociedades')">Constituição de Sociedades</button>
+                    <button class="btn-fast-access" onclick="scrollToSection('pre-contencioso')">Pré-Contencioso</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detalhes Sobre o Escritório -->
+    <section class="about-section">
+        <div class="about-paragraphs">
+            <p>A JECSM ADVOGADOS & ASSOCIADOS, Lda, é uma respeitável Sociedade Comercial por Quotas Limitada, oficialmente registrada na Conservatória de Entidades Legais, estabelecida com uma sólida equipe de advogados comprometidos em fornecer uma ampla gama de serviços jurídicos de alta qualidade.</p>
+            <p>Sediada em Moçambique, a JECSM tem uma presença internacional, atendendo não apenas clientes locais, mas também estabelecendo conexões com pessoas e empresas em várias partes do mundo.</p>
+            <p>Nossa equipe diversificada e experiente de advogados oferece uma abordagem completa e holística, abrangendo diversas áreas do direito. Compreendemos que os desafios legais podem variar amplamente e, portanto, nossa equipe está preparada para fornecer assistência especializada em questões que vão desde direito empresarial e comercial, direito civil, direito internacional até direito do trabalho e propriedade intelectual.</p>
+            <p>Na JECSM ADVOGADOS & ASSOCIADOS, estamos empenhados em fornecer soluções jurídicas de alta qualidade que inspiram confiança, construindo relacionamentos sólidos com nossos clientes e proporcionando um ambiente em que a excelência jurídica prospera. Seja você um cliente local ou internacional, nossa equipe está pronta para enfrentar desafios jurídicos complexos e fornecer resultados excepcionais.</p>
+        </div>
+    </section>
+
+    <!-- Bloco de Serviços Jurídicos -->
+    <section class="services-section">
+        <h2 class="services-main-title">Serviços da JECSM</h2>
+        <p class="services-intro-text">Os advogados da JECSM ADVOGADOS & ASSOCIADOS, Lda incumbem-se do estudo e do patrocínio em todas as áreas do direito e do contencioso judicial, extrajudicial e arbitral. O trabalho é desenvolvido através de um sistema específico para escritórios jurídicos que funciona de forma diversificada, procurando-se a maximização dos resultados, o aproveitamento dos factores de proximidade no atendimento dos clientes e uma criteriosa gestão de informação.</p>
+
+        <div class="services-grid">
+            
+            <!-- Categoria 1 -->
+            <div class="service-card" id="info-consultoria">
+                <h3>Informação e Consultoria</h3>
+                <p class="subtitle">Envolve fornecer orientação jurídica, insights e aconselhamento a indivíduos e empresas sobre questões legais.</p>
+                <ul class="legal-list">
+                    <li>Assessoria jurídica nas áreas civel, comercial, fiscal, laboral e administrativa;</li>
+                    <li>Assessoria jurídica preventiva a empresas nacionais e estrangeiras;</li>
+                    <li>Assessoria jurídica em matéria de fusões, aquisições, investimentos e participações estrangeiras;</li>
+                    <li>Cobranças amigáveis e coercivas dos créditos mal parados;</li>
+                    <li>Assessoria Jurídica nos conflitos de Terra - DUAT;</li>
+                    <li>Auditoria jurídica de sociedades ou empresas civis e comerciais;</li>
+                    <li>Estudos prospectivos para reestruturação empresarial no quadro de operações de fusão ou aquisição de participações sociais;</li>
+                    <li>Preparação de fusões, aquisições e incorporações;</li>
+                    <li>Estudos jurídicos relacionados com investimento e participação de capital estrangeiro em empresas portuguesas e angolanas;</li>
+                    <li>Consulta e assessoria preventiva em matéria de direito do trabalho;</li>
+                    <li>Consulta e assessoria preventiva em matéria de direito fiscal;</li>
+                    <li>Consulta e assessoria preventiva em matéria de direito da família e sucessões; Análise de contratos e documentos e elaboração de contratos em geral;</li>
+                    <li>Direito de autor e direitos conexos;</li>
+                    <li>Direito da comunicação social;</li>
+                    <li>Direito do consumidor e da concorrência;</li>
+                    <li>Direito do ambiente.</li>
+                </ul>
+            </div>
+
+            <!-- Categoria 2 -->
+            <div class="service-card" id="procuracao-relatorios">
+                <h3>Procuração & Relatórios</h3>
+                <p class="subtitle">Envolve fornecer orientação jurídica, insights e aconselhamento a indivíduos e empresas sobre questões legais.</p>
+                <ul class="legal-list">
+                    <li>Representação em assembleias gerais;</li>
+                    <li>Recolha de informação relevante relativa a sociedades abertas e relatórios da mesma;</li>
+                </ul>
+            </div>
+
+            <!-- Categoria 3 -->
+            <div class="service-card" id="constituicao-sociedades">
+                <h3>Constituição de Sociedades Comerciais</h3>
+                <p class="subtitle">Envolve fornecer orientação jurídica, insights e aconselhamento a indivíduos e empresas sobre questões legais.</p>
+                <ul class="legal-list">
+                    <li>Constituição de sociedades comerciais;</li>
+                    <li>Incorporação e aquisição de sociedades em territórios com regime fiscal privilegiado (offshore).</li>
+                </ul>
+            </div>
+
+            <!-- Categoria 4 -->
+            <div class="service-card" id="pre-contencioso">
+                <h3>Pré-Contencioso</h3>
+                <p class="subtitle">Envolve fornecer orientação jurídica, insights e aconselhamento a indivíduos e empresas sobre questões legais.</p>
+                <ul class="legal-list">
+                    <li>Procedimentos pré-contencioso para recuperação de créditos;</li>
+                    <li>Procedimentos pré-contencioso para a solução de litígios nacionais e internacionais;</li>
+                    <li>Procedimentos pré-contencioso para a partilha de bens.</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="preventive-box">
+            <p>Um dos serviços mais relevantes que prestamos aos nossos clientes é o da informação jurídica numa perspectiva preventiva. O meio mais comum de prestação de informação jurídica é o da conferência pessoal com o cliente.</p>
+        </div>
+    </section>
+
+    <!-- Rodapé de Contactos -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>Compromisso</h4>
+                <p>Damos uma especial importância ao estudo meticuloso das questões jurídicas que nos são apresentadas e a procura da solução mais adequada para as mesmas no mais curto espaço de tempo.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contatos Oficiais</h4>
+                <p>📞 +258 857004943</p>
+                <p>📞 +258 879604943</p>
+                <p>✉️ geral@jecsmadvogados.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>Localização</h4>
+                <p>📍 Av. Maguiguana n198.<br>Infulene 'A'. Matola-Maputo<br>Moçambique</p>
+            </div>
+            <div class="footer-col">
+                <h4>Ações Rápidas</h4>
+                <a href="mailto:geral@jecsmadvogados.com" class="footer-link-btn">Iniciar Consulta por E-mail</a>
+                <a href="tel:+258857004943" class="footer-link-btn" style="background-color: #222; border: 1px solid #444;">Telefonar Agora</a>
+            </div>
+        </div>
+        <div class="copyright-bar">
+            &copy; 2026 JECSM ADVOGADOS & ASSOCIADOS, Lda. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- Lógica de Rolagem Suave -->
+    <script>
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    </script>
+</body>
+</html>
